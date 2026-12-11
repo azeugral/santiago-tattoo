@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Santiago Tattoo · Realismo preto e cinza no Rio de Janeiro</title>
+<meta name="description" content="Santiago, tatuador no Rio de Janeiro: realismo em preto e cinza, retratos, floral e fine line. 20 anos e mais de 3.000 tatuagens. Hora marcada pelo WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Santiago Tattoo · Rio de Janeiro">
+<meta property="og:description" content="Santiago, tatuador no Rio de Janeiro: realismo em preto e cinza, retratos, floral e fine line. 20 anos e mais de 3.000 tatuagens. Hora marcada pelo WhatsApp.">
+<meta property="og:image" content="https://azeugral.github.io/santiago-tattoo/img/og.jpg">
+<meta property="og:url" content="https://azeugral.github.io/santiago-tattoo/">
+<link rel="icon" href="img/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch.png">
+<link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/antonio.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/h/retrato.webp" as="image">
+<link rel="stylesheet" href="css/site.css?v=1">
+</head>
+<body>
+<header class="topo" id="topo">
+  <nav class="menu menu-e" aria-label="Seções"><a href="#trabalhos">Trabalhos</a><a href="#estudo">Estudo</a><a href="#sobre">Sobre</a></nav>
+  <a class="marca" href="#inicio" aria-label="Santiago Tattoo, início"><img src="img/marca.png" alt="Santiago Tattoo" width="212" height="240"></a>
+  <nav class="menu menu-d" aria-label="Mais"><a href="#estudio">Atendimento</a><a class="mc" href="#marcar">Orçamento</a></nav>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><span></span><span></span></button>
+</header>
+<div class="gaveta" id="gaveta" hidden>
+  <a href="#trabalhos">Trabalhos</a><a href="#estudo">Estudo</a><a href="#sobre">Sobre</a><a href="#estudio">Atendimento</a>
+  <a class="bt bt-cor" href="#marcar">Pedir orçamento</a>
+</div>
+
+<main>
+<section class="hero" id="inicio">
+  <h1 class="sr">Santiago Tattoo, tatuador de realismo em preto e cinza no Rio de Janeiro, com hora marcada</h1>
+  <canvas class="h-fumaca" id="hFumaca" aria-hidden="true"></canvas>
+  <video class="h-fumaca h-video" id="hVideo" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true"
+    data-em-pe="video/tinta-celular.mp4" data-deitado="video/tinta-deitado.mp4"></video>
+  <div class="h-grade">
+    <div class="h-lado h-lado-e">
+      <p class="h-chapeu">Realismo preto e cinza</p>
+      <p class="h-nome" aria-hidden="true">Santiago</p>
+      <p class="h-mote">Antes da tinta,<br>existe estudo.</p>
+    </div>
+    <figure class="h-peca" aria-label="A peça surge da fumaça de tinta">
+      <img id="hImg" src="img/h/retrato.webp" alt="Retrato realista de um homem sorrindo, em preto e cinza" width="960" height="1200" fetchpriority="high" draggable="false">
+      <canvas id="hPeca" aria-hidden="true"></canvas>
+    </figure>
+    <div class="h-lado h-lado-d">
+      <dl class="h-ficha" id="hFicha"><dt>Peça</dt><dd class="v" id="hP">Retrato</dd><dd class="s" id="hE">Realismo preto e cinza</dd></dl>
+      <p class="h-dado">20 anos de tatuagem<br>Rio de Janeiro, hora marcada</p>
+    </div>
+  </div>
+  <div class="hero-base">
+    <div class="bts"><a class="bt bt-cor" href="#marcar">Pedir orçamento</a><a class="bt bt-linha" href="#trabalhos">Ver trabalhos</a></div>
+  </div>
+</section>
+
+<section class="sec trabalhos" id="trabalhos">
+  <div class="cab rev">
+    <p class="chapeu">Portfólio</p>
+    <h2>Trabalhos</h2>
+    <p class="lead">Realismo em preto e cinza, floral, fine line e cor. Toque numa peça para ver inteira.</p>
+  </div>
+  <div class="filtros" role="group" aria-label="Filtrar trabalhos">
+    <button class="on" data-f="todos">Todos</button><button data-f="pb">Preto e cinza</button><button data-f="fl">Floral e fine line</button><button data-f="cor">Colorido</button>
+  </div>
+  <div class="grade" id="grade"></div>
+  <div class="centro"><button class="bt bt-linha" id="mais">Ver mais trabalhos</button></div>
+</section>
+
+<section class="sec estudo" id="estudo">
+  <div class="cab rev">
+    <p class="chapeu">Antes da tinta</p>
+    <h2>Toda tatuagem começa muito antes da primeira linha</h2>
+    <p class="lead">Antes da máquina, existe conversa. Antes da tinta, existe estudo.</p>
+  </div>
+  <div class="blocos">
+    <div class="bloco rev"><b>Conversa</b><p>Entender a história, o significado e o lugar certo do corpo.</p></div>
+    <div class="bloco rev"><b>Estudo</b><p>Referências, luz e sombra pensadas para o realismo durar na pele.</p></div>
+    <div class="bloco rev"><b>Formação</b><p>Cursos de realismo preto e cinza e de retrato, sempre estudando.</p></div>
+    <div class="bloco rev"><b>20 anos</b><p>Mais de 3.000 tatuagens feitas, com hora marcada no Rio.</p></div>
+  </div>
+</section>
+
+<section class="sec sobre" id="sobre">
+  <div class="cab rev">
+    <p class="chapeu">O tatuador</p>
+    <h2>Santiago</h2>
+  </div>
+  <div class="sobre-in">
+    <figure class="s-foto rev"><img src="img/sobre.webp" alt="Santiago tatuando no estúdio, em preto e branco" width="900" height="1125"></figure>
+    <div class="s-txt">
+      <p class="rev">Tatuo há 20 anos e já são mais de 3.000 tatuagens. Meu foco é o realismo em preto e cinza: retratos, leões, lobos, caveiras, fé e homenagens.</p>
+      <p class="rev">Atendo com hora marcada no Rio de Janeiro. Cada projeto começa numa conversa, passa pelo estudo e só depois vai para a pele.</p>
+      <p class="rev">Também faço floral, fine line e cor, e gosto de transformar histórias de família em arte, como a homenagem às mães atípicas.</p>
+      <blockquote class="rev">“Antes da tinta, existe estudo.”</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sec marcar" id="marcar">
+  <div class="cab rev">
+    <p class="chapeu">Orçamento</p>
+    <h2>Começa numa conversa</h2>
+    <p class="lead">Me conta a sua ideia. Eu estudo o projeto e te respondo com o desenho, o tamanho e o valor.</p>
+  </div>
+  <ol class="passos"><li class="rev"><b>Conversa</b><p>Você conta a ideia e manda referências pelo WhatsApp.</p></li><li class="rev"><b>Estudo</b><p>Eu estudo o projeto e desenho para o seu corpo.</p></li><li class="rev"><b>Ajuste</b><p>A gente acerta tamanho, lugar e detalhes antes de marcar.</p></li><li class="rev"><b>Sessão</b><p>Hora marcada no Rio de Janeiro, só para você.</p></li></ol>
+  <form class="form rev" id="form" novalidate>
+    <p class="f-tit">Pedir orçamento</p>
+    <label class="campo"><span>Nome</span><input name="nome" autocomplete="given-name" required></label>
+    <fieldset class="campo"><legend>Estilo</legend>
+      <div class="chips"><label><input type="radio" name="estilo" value="Realismo preto e cinza" checked><span>Realismo preto e cinza</span></label><label><input type="radio" name="estilo" value="Retrato"><span>Retrato</span></label><label><input type="radio" name="estilo" value="Floral"><span>Floral</span></label><label><input type="radio" name="estilo" value="Fine line"><span>Fine line</span></label><label><input type="radio" name="estilo" value="Colorido"><span>Colorido</span></label><label><input type="radio" name="estilo" value="Ainda não sei"><span>Ainda não sei</span></label></div>
+    </fieldset>
+    <fieldset class="campo"><legend>É cobertura?</legend>
+      <div class="chips">
+        <label><input type="radio" name="cob" value="Não" checked><span>Não</span></label>
+        <label><input type="radio" name="cob" value="Sim"><span>Sim</span></label>
+      </div>
+    </fieldset>
+    <div class="duas">
+      <label class="campo"><span>Local do corpo</span><input name="local" placeholder="Ex.: antebraço direito"></label>
+      <label class="campo"><span>Tamanho</span>
+        <select name="tamanho"><option>Até 10 cm</option><option selected>Médio (10 a 20 cm)</option><option>Grande (mais de 20 cm)</option><option>Fechamento</option></select></label>
+    </div>
+    <label class="campo"><span>Conte a sua ideia</span><textarea name="ideia" id="ideia" rows="4" placeholder="Conte a história, o tema e o lugar do corpo. Pode mandar as referências no WhatsApp."></textarea></label>
+    <label class="campo"><span>Disponibilidade</span>
+      <select name="quando"><option>Qualquer dia</option><option>Dias de semana</option><option>Sábados</option></select></label>
+    <p class="erro" id="erro" hidden>Escreva o seu nome para continuar.</p>
+    <button class="bt bt-cor bt-largo" type="submit">Enviar pelo WhatsApp</button>
+  </form>
+</section>
+
+<section class="sec onde" id="estudio">
+  <div class="cab rev">
+    <p class="chapeu">Onde eu atendo</p>
+    <h2>Rio de Janeiro, com hora marcada</h2>
+    <p class="lead">O endereço do estúdio vai junto com a confirmação do horário pelo WhatsApp.</p>
+  </div>
+  <div class="onde-in rev">
+    <iframe title="Mapa do Rio de Janeiro" src="https://www.google.com/maps?q=Rio+de+Janeiro+-+RJ&output=embed" loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  <div class="centro rev"><a class="bt bt-cor" href="https://wa.me/5521984787029" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <p class="r-nome">Santiago Tattoo</p>
+  <p>Realismo preto e cinza · Rio de Janeiro · Hora marcada</p>
+  <p class="ass">Site por <a href="https://lrgz.com.br" target="_blank" rel="noopener">L R G Z</a></p>
+</footer>
+
+<div class="lb" id="lb" hidden>
+  <button class="lb-x" id="lbX" aria-label="Fechar">✕</button>
+  <button class="lb-n lb-p" id="lbP" aria-label="Anterior">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><button class="bt bt-cor" id="lbQuero">Quero uma assim</button></figcaption></figure>
+  <button class="lb-n lb-s" id="lbS" aria-label="Próxima">›</button>
+</div>
+
+<script src="js/obras.js?v=1"></script>
+<script src="js/tinta.js"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
