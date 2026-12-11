@@ -4,10 +4,10 @@
 
   /* ---------- hero: a peça nasce da fumaça de tinta ----------
      Fundo: shader de fumaça (Fernando Fernandes) ao vivo no desktop, MP4 no celular.
-     Peça: dissolução por ruído de tinta, 1,5 s, ciclo de 5 s; a borda se desfaz na fumaça. */
+     Peça: dissolução por ruído de tinta, 2,6 s, ciclo de 6,5 s, dentro da moldura. */
   var hero = d.getElementById('inicio');
   var OB = [{"n": "retrato", "p": "Retrato", "e": "Realismo preto e cinza", "alt": "Retrato realista de um homem sorrindo, em preto e cinza"}, {"n": "leao", "p": "Leão", "e": "Realismo preto e cinza", "alt": "Leão em realismo preto e cinza tatuado no braço"}, {"n": "caveira", "p": "Mulher e caveira", "e": "Realismo preto e cinza", "alt": "Rosto de mulher com máscara de caveira tatuado no braço"}, {"n": "maos", "p": "Mãos em oração", "e": "Peito fechado", "alt": "Mãos em oração entre rosas tatuadas no peito"}, {"n": "lobo", "p": "Lobo", "e": "Realismo preto e cinza", "alt": "Lobo de olhos azuis tatuado no antebraço"}, {"n": "flores", "p": "Caveira com flores", "e": "Preto e cinza", "alt": "Caveira entre flores tatuada no ombro"}, {"n": "indigena", "p": "Indígena", "e": "Realismo preto e cinza", "alt": "Mulher indígena de cocar tatuada no braço"}];
-  var CICLO = 5000, DISS = 1500;
+  var CICLO = 6500, DISS = 2600;
   var celular = matchMedia('(max-width:900px), (hover:none)');
   var fum = d.getElementById('hFumaca'), vid = d.getElementById('hVideo');
   function fundo() {
@@ -43,13 +43,12 @@
     'float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}' +
     'float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
     'float fbm(vec2 q){float s=0.,b=.5;mat2 R=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){s+=b*n(q);q=R*q*2.03;b*=.5;}return s;}' +
-    'void main(){vec2 u=v;float z=fbm(u*vec2(2.6,3.25)+vec2(t*.04,-t*.07));' +
-    'z=clamp((z-.3)/.42,0.,1.)*.88+.12*length(u-.5)*1.4;float th=p*1.3-.15;float mB=clamp((th-z)/.11+.5,0.,1.);' +
-    'float fr=exp(-pow((th-z)/.045,2.))*(1.-p*p);' +
+    'void main(){vec2 u=v;float z=fbm(u*vec2(2.6,3.25)+vec2(t*.02,-t*.035));' +
+    'z=clamp((z-.3)/.42,0.,1.)*.88+.12*length(u-.5)*1.4;float th=p*1.5-.25;float mB=smoothstep(-.14,.14,th-z);' +
+    'float fr=exp(-pow((th-z)/.07,2.))*sin(p*3.14159);' +
     'vec4 a=texture2D(A,u),b=texture2D(B,u);vec3 c=mix(a.rgb,b.rgb,mB);float al=mix(temA,1.,mB);' +
-    'c=mix(c,vec3(.86,.84,.8),fr*.55);al=max(al,fr*.6);' +
-    'float e=min(min(u.x,1.-u.x),min(u.y,1.-u.y))+(fbm(u*7.+t*.05)-.5)*.09;float f=smoothstep(.0,.13,e);' +
-    'gl_FragColor=vec4(c*al*f,al*f);}';
+    'c=mix(c,vec3(.86,.84,.8),fr*.32);al=max(al,fr*.45);' +
+    'gl_FragColor=vec4(c*al,al);}';
   var prog, uP, uT, uTemA, texA, texB, temA = 0, atual = -1, t0h = performance.now();
   function textura(im) {
     var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
@@ -92,7 +91,7 @@
       atual = i; img.alt = o.alt;
       var s = performance.now();
       (function q(agora) {
-        var p = Math.min((agora - s) / DISS, 1); desenha(p * p * (3 - 2 * p));
+        var p = Math.min((agora - s) / DISS, 1); desenha(p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
         if (p < 1) requestAnimationFrame(q);
       })(s);
     });

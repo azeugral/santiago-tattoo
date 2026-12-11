@@ -300,11 +300,13 @@ h2{font-weight:400;letter-spacing:.005em;text-wrap:balance}
 @media (max-width:900px){.blocos{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){.bloco{padding:16px 12px}.bloco b{font-size:21px}.bloco p{font-size:14px}}
 /* ===== hero: a peça nasce da fumaça de tinta ===== */
-.hero{justify-content:center;padding:84px var(--g) 30px;background:#09090a}
-.h-fumaca{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;z-index:0!important;opacity:0;transition:opacity 1.2s var(--ease);display:block}
+.hero{justify-content:center;padding:84px var(--g) clamp(40px,7vh,72px);background:transparent}
+.h-fumaca{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;z-index:0!important;opacity:0;transition:opacity 1.2s var(--ease);display:block;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 62%,transparent 100%)}
 .h-fumaca.pronto{opacity:1}
 .h-fumaca[hidden]{display:none!important}
-.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 40%,rgba(9,9,10,.55) 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(11,11,12,.5) 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
 .h-grade{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(24px,4vw,72px);width:100%;max-width:1320px}
 .h-lado{display:flex;flex-direction:column;gap:14px}
 .h-lado-e{align-items:flex-end;text-align:right}
@@ -319,10 +321,14 @@ h2{font-weight:400;letter-spacing:.005em;text-wrap:balance}
 .h-ficha .v{font:400 clamp(30px,2.8vw,46px)/1 var(--serif);color:var(--osso)}
 .h-ficha .s{font:400 15px/1.4 var(--sans);color:var(--texto2)}
 .h-dado{margin:0;padding-top:14px;border-top:1px solid var(--linha2);font:500 13px/1.6 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--cinza)}
-.h-peca{margin:0;position:relative;width:clamp(250px,calc((100svh - 230px) * .8),560px);aspect-ratio:4/5}
-.h-peca img,.h-peca canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.h-peca img{object-fit:cover;-webkit-user-drag:none;user-select:none;
-  -webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 62%,transparent 100%)}
+/* moldura minimalista: filete fino + respiro escuro + traço vermelho nos cantos */
+.h-peca{margin:0;position:relative;width:clamp(250px,calc((100svh - 260px) * .8),540px);aspect-ratio:4/5;padding:clamp(8px,1vw,12px);
+  border:1px solid rgba(236,230,220,.28);background:rgba(11,11,12,.72);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.h-peca::before,.h-peca::after{content:"";position:absolute;width:22px;height:22px;border:0 solid var(--verm);pointer-events:none;z-index:2}
+.h-peca::before{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.h-peca::after{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+.h-peca img,.h-peca canvas{position:absolute;inset:clamp(8px,1vw,12px);width:calc(100% - 2 * clamp(8px,1vw,12px));height:calc(100% - 2 * clamp(8px,1vw,12px));display:block}
+.h-peca img{object-fit:cover;-webkit-user-drag:none;user-select:none}
 .hero.gl .h-peca img{opacity:0}
 .hero-base{margin-top:clamp(14px,2.4vh,28px)}
 
@@ -337,7 +343,7 @@ h2{font-weight:400;letter-spacing:.005em;text-wrap:balance}
   .h-grade{grid-template-columns:1fr 1fr;gap:14px 18px}
   .h-lado-e{grid-column:1/-1;grid-row:1;align-items:center;text-align:center;gap:8px}
   .h-mote{display:none}
-  .h-peca{grid-column:1/-1;grid-row:2;justify-self:center;width:min(86vw,calc((100svh - 330px) * .8))}
+  .h-peca{grid-column:1/-1;grid-row:2;justify-self:center;width:min(84vw,calc((100svh - 350px) * .8))}
   .h-lado-d{grid-column:1/-1;grid-row:3;align-items:center;text-align:center;gap:8px}
   .h-ficha{align-items:center}
   .h-dado{display:none}
@@ -356,3 +362,8 @@ h2{font-weight:400;letter-spacing:.005em;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){
   .hero .h-lado,.hero .hero-base,.h-peca{opacity:1;transform:none}
 }
+
+/* sem degradê sólido na base: a fumaça se dissolve direto no fundo vivo */
+.hero::after{display:none!important}
+/* todas as seções no mesmo fundo vivo, sem véu alternado: nenhuma emenda */
+#trabalhos,#marcar{background:transparent!important}
